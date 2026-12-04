@@ -26,18 +26,18 @@ export function Tags({ items }: { items: string[] }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card">
-      <div className="project-intro">
-        <h3 className="text-3xl font-semibold tracking-tight">{project.title}</h3>
-        <p className="mt-3 mb-5 text-muted">{project.description}</p>
+    <article className="project-entry">
+      <div>
+        <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="section-copy mt-2 mb-4">{project.description}</p>
         <Tags items={project.technologies} />
       </div>
-      <div className="project-details">
-        <h4 className="label">Features</h4>
+      <div>
+        <h4 className="font-semibold">Features ({project.features.length})</h4>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-accent">
           {project.features.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
-        <a className="button button-outline mt-6" href={project.repository}>
+        <a className="project-link mt-5" href={project.repository}>
           {project.title} on GitHub
         </a>
       </div>

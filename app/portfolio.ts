@@ -5,16 +5,17 @@ export const navigation = [
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "development", label: "Development approach"},
   { id: "learning", label: "Learning" },
 ];
 
 export const interests = [
   "Software development", "Algorithms", "Artificial intelligence",
-  "Psychology", "Game theory", "Continuous learning",
+  "Videogames", "Continuous learning",
 ];
 
 export const skillGroups = [
-  { title: "Used in Study Tracker", tools: ["HTML", "CSS", "JavaScript", "localStorage", "Web APIs"] },
+  { title: "Used in Study Tracker", tools: ["HTML", "CSS", "JavaScript", "localStorage", "Web APIs", "Git", "GitHub"] },
   { title: "Using in this portfolio", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
 ];
 
@@ -22,6 +23,10 @@ export const learningGoals = [
   { title: "Algorithms", description: "Practice data structures and compare the time and space costs of different solutions." },
   { title: "Frontend development", description: "Build small projects to practice React components, TypeScript, and accessible interfaces." },
   { title: "Artificial intelligence", description: "Learn the basics of machine learning and explore how models are trained and evaluated." },
+];
+
+export const ability = [
+  "Problem solving", "Debugging", "Code review",
 ];
 
 export interface Project {

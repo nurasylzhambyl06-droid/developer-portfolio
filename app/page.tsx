@@ -1,5 +1,5 @@
 import { ProjectCard, Section, Tags } from "./components/portfolio-ui";
-import { githubUrl, interests, learningGoals, navigation, projects, skillGroups } from "./portfolio";
+import { githubUrl, interests, learningGoals, ability, navigation, projects, skillGroups } from "./portfolio";
 
 export default function Home() {
   return (
@@ -21,20 +21,15 @@ export default function Home() {
 
       <main id="main" tabIndex={-1} className="shell">
         <section className="hero" aria-labelledby="hero-title">
-          <div>
-            <p className="label hero-label">Software development student</p>
-            <h1 id="hero-title">Nurasyl<br />Zhambyl<span>.</span></h1>
-            <p className="hero-copy">
-              I’m a second-year student at Astana IT University. I’m learning software
-              development by building small apps and exploring the ideas behind them.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a className="button button-primary" href="#projects">View projects</a>
-              <a className="button button-outline" href={githubUrl}>GitHub profile</a>
-            </div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="monogram"><span>N</span><span>Z</span></div>
+          <p className="label mb-3">Software development student</p>
+          <h1 id="hero-title">Nurasyl Zhambyl<span>.</span></h1>
+          <p className="hero-copy">
+            I’m a second-year student at Astana IT University. I’m learning software
+            development by building small apps and exploring the ideas behind them.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a className="button button-primary" href="#projects">View projects</a>
+            <a className="button button-outline" href={githubUrl}>GitHub profile</a>
           </div>
         </section>
 
@@ -48,7 +43,7 @@ export default function Home() {
         </Section>
 
         <Section id="education" title="Education">
-          <div className="education-card">
+          <div className="education-row">
             <div>
               <h3 className="text-xl font-semibold">Astana IT University</h3>
               <p className="mt-1 text-muted">Undergraduate studies</p>
@@ -69,9 +64,16 @@ export default function Home() {
         </Section>
 
         <Section id="projects" title="Projects">
-          <div className="grid gap-4">
+          <div className="divide-y divide-line">
             {projects.map((project) => <ProjectCard key={project.repository} project={project} />)}
           </div>
+        </Section>
+
+        <Section id="development" title="Development approach">
+          <p className="section-copy">
+            I read official docs, trace existing codebases, refactor core data structures safely, and pick up new tools and patterns fast.
+          </p>
+          <div className="mt-5"><Tags items={ability} /></div>
         </Section>
 
         <Section id="learning" title="Current learning goals">

@@ -1,69 +1,95 @@
-import Image from "next/image";
+import { ProjectCard, Section, Tags } from "./components/portfolio-ui";
+import { githubUrl, interests, learningGoals, navigation, projects, skillGroups } from "./portfolio";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header" id="top">
+        <div className="shell header-inner">
+          <a href="#top" className="wordmark" aria-label="Nurasyl Zhambyl, back to top">NZ<span>.</span></a>
+          <nav aria-label="Main navigation">
+            <ul className="nav-list" role="list">
+              {navigation.map(({ id, label }) => (
+                <li key={id}><a href={`#${id}`}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <a className="header-github" href={githubUrl}>GitHub</a>
+        </div>
+      </header>
+
+      <main id="main" tabIndex={-1} className="shell">
+        <section className="hero" aria-labelledby="hero-title">
+          <div>
+            <p className="label hero-label">Software development student</p>
+            <h1 id="hero-title">Nurasyl<br />Zhambyl<span>.</span></h1>
+            <p className="hero-copy">
+              I’m a second-year student at Astana IT University. I’m learning software
+              development by building small apps and exploring the ideas behind them.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a className="button button-primary" href="#projects">View projects</a>
+              <a className="button button-outline" href={githubUrl}>GitHub profile</a>
+            </div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="monogram"><span>N</span><span>Z</span></div>
+          </div>
+        </section>
+
+        <Section id="about" title="About me">
+          <p className="section-copy">
+            I’m 19 and interested in how software works, from the algorithms
+            behind it to the decisions people make when they use it. I enjoy
+            exploring connections between computing, psychology, and game theory.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-5"><Tags items={interests} /></div>
+        </Section>
+
+        <Section id="education" title="Education">
+          <div className="education-card">
+            <div>
+              <h3 className="text-xl font-semibold">Astana IT University</h3>
+              <p className="mt-1 text-muted">Undergraduate studies</p>
+            </div>
+            <p className="label">Second year</p>
+          </div>
+        </Section>
+
+        <Section id="skills" title="Technical skills">
+          <div className="grid gap-6 sm:grid-cols-2">
+            {skillGroups.map(({ title, tools }) => (
+              <div key={title}>
+                <h3 className="mb-3 font-semibold">{title}</h3>
+                <Tags items={tools} />
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <div className="grid gap-4">
+            {projects.map((project) => <ProjectCard key={project.repository} project={project} />)}
+          </div>
+        </Section>
+
+        <Section id="learning" title="Current learning goals">
+          <ul className="learning-list" role="list">
+            {learningGoals.map(({ title, description }) => (
+              <li key={title}>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-muted">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
       </main>
-    </div>
+
+      <footer className="shell footer">
+        <p>Nurasyl Zhambyl</p>
+        <a href={githubUrl}>GitHub profile</a>
+      </footer>
+    </>
   );
 }

@@ -1,26 +1,204 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-canvas: #101312;
+  --color-panel: #171c19;
+  --color-ink: #edf1eb;
+  --color-muted: #aeb9b0;
+  --color-line: #303a33;
+  --color-accent: #b7e5a8;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-canvas font-sans text-ink;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(calc(100% - 3rem), 70rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  @apply fixed top-3 left-3 z-10 -translate-y-24 rounded bg-accent px-4 py-2 font-semibold text-canvas focus:translate-y-0;
+}
+
+.site-header {
+  @apply border-b border-line;
+}
+
+.header-inner {
+  @apply grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 md:grid-cols-[1fr_auto_1fr];
+}
+
+.header-inner nav {
+  @apply order-last col-span-2 md:order-none md:col-span-1;
+}
+
+.wordmark {
+  @apply w-fit font-mono text-2xl font-bold tracking-tighter;
+}
+
+.wordmark span,
+.hero h1 span {
+  color: var(--color-accent);
+}
+
+.nav-list {
+  @apply flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted sm:gap-x-7;
+}
+
+.nav-list a,
+.header-github,
+.footer a {
+  @apply inline-block py-2 transition-colors hover:text-accent;
+}
+
+.header-github {
+  @apply justify-self-end font-mono text-sm text-accent hover:text-ink;
+}
+
+.hero {
+  @apply grid items-center gap-10 py-16 sm:py-22 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:py-26;
+  animation: appear 450ms ease-out both;
+}
+
+.label {
+  @apply font-mono text-sm tracking-wide text-accent;
+}
+
+.hero-label {
+  @apply mb-5 flex items-center gap-3;
+}
+
+.hero-label::before {
+  content: "";
+  @apply h-px w-6 bg-accent;
+}
+
+.hero h1 {
+  font-size: clamp(3.25rem, 9.5vw, 7.4rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.93;
+}
+
+.hero-copy {
+  @apply mt-6 mb-7 max-w-xl text-lg leading-relaxed text-muted;
+}
+
+.button {
+  @apply inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 font-semibold transition-colors;
+}
+
+.button-primary {
+  @apply border-accent bg-accent text-canvas hover:border-ink hover:bg-ink;
+}
+
+.button-outline {
+  @apply border-line text-ink hover:border-accent hover:text-accent;
+}
+
+.hero-art {
+  @apply relative grid aspect-square place-items-center overflow-hidden rounded-2xl border border-line bg-panel;
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hero-art {
+    display: grid;
+  }
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+  @apply pointer-events-none absolute rounded-full border border-line;
+}
+
+.hero-art::before {
+  inset: 12%;
+}
+
+.hero-art::after {
+  inset: 19%;
+}
+
+.monogram {
+  @apply relative z-1 flex items-center font-mono font-bold leading-none text-accent;
+  font-size: clamp(7rem, 14vw, 12rem);
+  letter-spacing: -0.16em;
+  padding-right: 0.16em;
+}
+
+.monogram span + span {
+  color: var(--color-ink);
+}
+
+.section-grid {
+  @apply grid gap-5 border-t border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8 md:py-13;
+  scroll-margin-top: 1rem;
+}
+
+.section-title {
+  @apply text-2xl font-semibold tracking-tight;
+}
+
+.section-copy {
+  @apply max-w-2xl text-lg leading-relaxed text-muted;
+}
+
+.tag {
+  @apply rounded-full border border-line bg-panel px-3 py-1 text-sm text-ink;
+}
+
+.education-card {
+  @apply flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-panel p-5;
+}
+
+.project-card {
+  @apply overflow-hidden rounded-xl border border-line bg-panel transition-colors hover:border-accent/45;
+}
+
+.project-intro,
+.project-details {
+  @apply p-5 sm:p-7;
+}
+
+.project-details {
+  @apply border-t border-line;
+}
+
+.learning-list {
+  @apply divide-y divide-line;
+}
+
+.learning-list li {
+  @apply py-4 first:pt-0 last:pb-0;
+}
+
+.footer {
+  @apply flex flex-wrap items-center justify-between gap-x-4 border-t border-line py-5 text-sm text-muted;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero { animation: none; }
+  .button, .project-card, .nav-list a, .header-github, .footer a { transition: none; }
 }
